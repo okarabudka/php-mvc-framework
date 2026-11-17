@@ -1,11 +1,11 @@
 {
-    "name": "akrbdk/php-mvc-framework",
+    "name": "okarabudka/php-mvc-framework",
     "type": "project",
     "description": "PHP MVC Framework",
     "authors": [
         {
             "name": "Alexander Karabudka",
-            "email": "akarabudka@gmail.com"
+            "email": "sanyakarabudka@gmail.com"
         }
     ],
     "require": {

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1b6ce46ccb9d6d16859762a3a2eb84d5",
+    "content-hash": "cc34dc1924fc0e0ca9bf91626e02c42d",
     "packages": [
         {
             "name": "akrbdk/php-mvc-framework-core",
