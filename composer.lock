@@ -11,7 +11,7 @@
             "version": "v1.0.6",
             "source": {
                 "type": "git",
-                "url": "https://github.com/akrbdk/php-mvc-framework-core.git",
+                "url": "https://github.com/okarabudka/php-mvc-framework-core.git",
                 "reference": "6f638f607e32880658bcd88c0f5d265d1827afdb"
             },
             "dist": {
@@ -34,8 +34,8 @@
                 }
             ],
             "support": {
-                "issues": "https://github.com/akrbdk/php-mvc-framework-core/issues",
-                "source": "https://github.com/akrbdk/php-mvc-framework-core/tree/v1.0.6"
+                "issues": "https://github.com/okarabudka/php-mvc-framework-core/issues",
+                "source": "https://github.com/okarabudka/php-mvc-framework-core/tree/v1.0.6"
             },
             "time": "2023-05-18T20:05:24+00:00"
         },
