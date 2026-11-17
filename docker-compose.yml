@@ -3,7 +3,7 @@ version: "3.7"
 services:
   app:
     build: ./docker
-    image: akrbdk/php_mvc
+    image: okarabudka/php_mvc
     ports:
       - "8080:80"
     volumes:
