@@ -3,7 +3,7 @@ Minimalistic custom framework created for educational purposes.
 
 ## The framework is not well tested on production. If you use it on production you use it on your own risk.
 
-**Related core package**: https://github.com/akrbdk/php-mvc-framework-core
+**Related core package**: https://github.com/okarabudka/php-mvc-framework-core
 
 ## Installation using docker
 
