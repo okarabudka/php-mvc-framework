@@ -2,6 +2,7 @@
     "name": "okarabudka/php-mvc-framework",
     "type": "project",
     "description": "PHP MVC Framework",
+    "license": "MIT",
     "authors": [
         {
             "name": "Alexander Karabudka",
