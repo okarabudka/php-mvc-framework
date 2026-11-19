@@ -1,7 +1,9 @@
 <?php
 
-/** @var $model User */
-/** @var $this \Akrbdk\PhpMvcCore\View */
+/** @var App\Models\User $model */
+/** @var Okarabudka\PhpMvcCore\View $this */
+
+use Okarabudka\PhpMvcCore\Form\Form;
 
 $this->title = 'Register';
 
@@ -9,17 +11,14 @@ $this->title = 'Register';
 
 <h1>Create an account</h1>
 
-<?php use Akrbdk\PhpMvcCore\Form\Form;
-use App\Models\User;
-
-$form = Form::begin('', 'post') ?>
-
-<?php echo $form->field($model, 'firstname') ?>
-<?php echo $form->field($model, 'lastname') ?>
-<?php echo $form->field($model, 'email') ?>
-<?php echo $form->field($model, 'password')->passwordField() ?>
-<?php echo $form->field($model, 'confirmPassword')->passwordField() ?>
+<?php $form = Form::begin('', 'post'); ?>
+<?= $form->field($model, 'firstname') ?>
+<?= $form->field($model, 'lastname') ?>
+<?= $form->field($model, 'email') ?>
+<?= $form->field($model, 'password')->passwordField() ?>
+<?= $form->field($model, 'confirmPassword')->passwordField() ?>
 
 <button type="submit" class="btn btn-primary">Submit</button>
+<a href="/login" class="btn btn-link">I already have an account</a>
 
-<?php echo Form::end() ?>
+<?= Form::end() ?>

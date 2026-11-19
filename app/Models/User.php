@@ -1,14 +1,18 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
-use Akrbdk\PhpMvcCore\UserModel;
+use Okarabudka\PhpMvcCore\UserModel;
 
 class User extends UserModel
 {
-    public const STATUS_ACTIVE = 1;
-    public const STATUS_INACTIVE = 2;
-    public const STATUS_DELETED = 3;
+    public const int STATUS_ACTIVE = 1;
+    public const int STATUS_INACTIVE = 2;
+    public const int STATUS_DELETED = 3;
+
+    public int $id = 0;
     public string $firstname = '';
     public string $lastname = '';
     public string $email = '';
@@ -16,7 +20,7 @@ class User extends UserModel
     public string $password = '';
     public string $confirmPassword = '';
 
-    public function save()
+    public function save(): bool
     {
         $this->status = self::STATUS_INACTIVE;
         $this->password = password_hash($this->password, PASSWORD_DEFAULT);

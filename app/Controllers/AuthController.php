@@ -1,13 +1,16 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Controllers;
 
-use Akrbdk\PhpMvcCore\Application;
-use Akrbdk\PhpMvcCore\Controller;
-use Akrbdk\PhpMvcCore\Middlewares\AuthMiddleware;
-use Akrbdk\PhpMvcCore\Request;
 use App\Models\LoginForm;
 use App\Models\User;
+use Okarabudka\PhpMvcCore\Application;
+use Okarabudka\PhpMvcCore\Controller;
+use Okarabudka\PhpMvcCore\Middlewares\AuthMiddleware;
+use Okarabudka\PhpMvcCore\Request;
+use Okarabudka\PhpMvcCore\Response;
 
 class AuthController extends Controller
 {
@@ -16,26 +19,27 @@ class AuthController extends Controller
         $this->registerMiddleware(new AuthMiddleware(['profile']));
     }
 
-    public function login(Request $request)
+    public function login(Request $request, Response $response): string
     {
         $loginForm = new LoginForm();
         if ($request->isPost()) {
             $loginForm->loadData($request->getBody());
 
             if ($loginForm->validate() && $loginForm->login()) {
-                $request->redirect('/');
-                return;
+                $response->redirect('/');
+
+                return '';
             }
         }
 
         $this->setLayout('auth');
 
         return $this->render('login', [
-            'model' => $loginForm
+            'model' => $loginForm,
         ]);
     }
 
-    public function register(Request $request)
+    public function register(Request $request, Response $response): string
     {
         $this->setLayout('auth');
 
@@ -46,28 +50,27 @@ class AuthController extends Controller
 
             if ($user->validate() && $user->save()) {
                 Application::$app->session->setFlash('success', 'Thank you for registering');
-                Application::$app->request->redirect('/');
-                exit;
-            }
+                $response->redirect('/');
 
-            return $this->render('register', [
-                'model' => $user
-            ]);
+                return '';
+            }
         }
 
         return $this->render('register', [
-            'model' => $user
+            'model' => $user,
         ]);
     }
 
-    public function logout(Request $request): void
+    public function logout(Request $request, Response $response): void
     {
         Application::$app->logout();
-        $request->redirect('/');
+        $response->redirect('/');
     }
 
-    public function profile()
+    public function profile(): string
     {
-        return $this->render('profile');
+        return $this->render('profile', [
+            'user' => Application::$app->user,
+        ]);
     }
 }

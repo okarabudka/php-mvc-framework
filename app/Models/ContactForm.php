@@ -1,8 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
-use Akrbdk\PhpMvcCore\Model;
+use Okarabudka\PhpMvcCore\Model;
 
 class ContactForm extends Model
 {
@@ -28,6 +30,9 @@ class ContactForm extends Model
         ];
     }
 
+    /**
+     * The demo does not send mail; a real application would hand the message to a mailer here.
+     */
     public function send(): bool
     {
         return true;

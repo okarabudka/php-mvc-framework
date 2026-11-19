@@ -1,22 +1,21 @@
 <?php
 
-/** @var $model \App\Models\ContactForm */
-/** @var $this \Akrbdk\PhpMvcCore\View */
+/** @var App\Models\ContactForm $model */
+/** @var Okarabudka\PhpMvcCore\View $this */
 
-use Akrbdk\PhpMvcCore\Form\Form;
-use Akrbdk\PhpMvcCore\Form\TextareaField;
+use Okarabudka\PhpMvcCore\Form\Form;
 
-$this->title = 'Contacts page';
+$this->title = 'Contacts';
 
 ?>
 
-<h1>Contacts page</h1>
+<h1>Contact us</h1>
 
 <?php $form = Form::begin('', 'post'); ?>
-<?php echo $form->field($model, 'subject') ?>
-<?php echo $form->field($model, 'email') ?>
-<?php echo new TextareaField($model, 'body') ?>
+<?= $form->field($model, 'subject') ?>
+<?= $form->field($model, 'email') ?>
+<?= $form->textareaField($model, 'body') ?>
 
 <button type="submit" class="btn btn-primary">Submit</button>
 
-<?php Form::end(); ?>
+<?= Form::end() ?>
