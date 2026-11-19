@@ -1,6 +1,6 @@
 <?php
 
-/** @var $model \App\models\ContactForm */
+/** @var $model \App\Models\ContactForm */
 /** @var $this \Akrbdk\PhpMvcCore\View */
 
 use Akrbdk\PhpMvcCore\Form\Form;
