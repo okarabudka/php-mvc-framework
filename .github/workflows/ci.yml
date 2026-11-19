@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          coverage: none
+          tools: composer:v2
+      - run: composer validate --strict
+      - run: composer install --no-interaction --no-progress
+      - name: PSR-4 autoloading on a case-sensitive file system
+        run: composer dump-autoload -o --strict-psr
+      - name: Code style
+        run: composer cs
+      - name: Static analysis
+        run: composer stan
+      - name: Tests
+        run: composer test
+
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the stack, install, migrate and seed
+        run: make up
+      - name: Pages respond
+        run: |
+          curl -fsS http://localhost:8080/ | grep -q 'Welcome, guest'
+          curl -fsS http://localhost:8080/login | grep -q '<title>Login</title>'
+          curl -fsS http://localhost:8080/register | grep -q 'name="confirmPassword"'
+      - name: Demo user can log in and open the profile
+        run: |
+          curl -fsS -c cookies.txt -o /dev/null http://localhost:8080/login
+          curl -fsS -b cookies.txt -c cookies.txt -o /dev/null \
+            -d 'email=demo@example.com' -d 'password=demo-password' http://localhost:8080/login
+          curl -fsS -b cookies.txt http://localhost:8080/profile | grep -q 'demo@example.com'
+      - name: Profile is forbidden for guests
+        run: test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/profile)" = 403
+      - if: failure()
+        run: docker compose logs
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
