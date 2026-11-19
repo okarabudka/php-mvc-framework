@@ -5,7 +5,7 @@ namespace App\Controllers;
 use Akrbdk\PhpMvcCore\Application;
 use Akrbdk\PhpMvcCore\Controller;
 use Akrbdk\PhpMvcCore\Request;
-use App\models\ContactForm;
+use App\Models\ContactForm;
 
 class SiteController extends Controller
 {
