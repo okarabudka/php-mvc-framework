@@ -1,8 +1,8 @@
 <?php
 
-/** @var $this \Akrbdk\PhpMvcCore\View */
+/** @var $this \Okarabudka\PhpMvcCore\View */
 
-use Akrbdk\PhpMvcCore\Application;
+use Okarabudka\PhpMvcCore\Application;
 
 ?>
 
@@ -11,7 +11,7 @@ use Akrbdk\PhpMvcCore\Application;
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?php echo $this->title ?></title>
+    <title><?= htmlspecialchars($this->title) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet"
           integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
 </head>
@@ -43,7 +43,7 @@ use Akrbdk\PhpMvcCore\Application;
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="/logout">
-                            Welcome <?php echo Application::$app->user->getDisplayName() ?>
+                            Welcome <?= htmlspecialchars((string) Application::$app->user?->getDisplayName()) ?>
                             (logout)
                         </a>
                     </li>
@@ -55,9 +55,10 @@ use Akrbdk\PhpMvcCore\Application;
 
 <div class="container">
 
-    <?php if (Application::$app->session->getFlash('success')): ?>
+    <?php $flash = Application::$app->session->getFlash('success'); ?>
+    <?php if ($flash !== null): ?>
         <div class="alert alert-success">
-            <?= Application::$app->session->getFlash('success') ?>
+            <?= htmlspecialchars($flash) ?>
         </div>
     <?php endif; ?>
 

@@ -1,12 +1,15 @@
 <?php
 
-/** @var $exception \Exception */
-/** @var $this \Akrbdk\PhpMvcCore\View */
+/** @var Throwable $exception */
+/** @var Okarabudka\PhpMvcCore\View $this */
 
-$this->title = 'Error page';
+use Okarabudka\PhpMvcCore\Exception\HttpException;
+
+$this->title = 'Error';
+// Internal error messages can contain SQL or paths, so only HTTP errors show theirs.
+$code = $exception instanceof HttpException ? $exception->getCode() : 500;
+$message = $exception instanceof HttpException ? $exception->getMessage() : 'Something went wrong';
 
 ?>
 
-<h1>
-    <?php echo $exception->getCode() ?> - <?php echo $exception->getMessage() ?>
-</h1>
+<h1><?= $code ?> - <?= htmlspecialchars($message) ?></h1>

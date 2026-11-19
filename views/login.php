@@ -1,7 +1,9 @@
 <?php
 
-/** @var $model User */
-/** @var $this \Akrbdk\PhpMvcCore\View */
+/** @var App\Models\LoginForm $model */
+/** @var Okarabudka\PhpMvcCore\View $this */
+
+use Okarabudka\PhpMvcCore\Form\Form;
 
 $this->title = 'Login';
 
@@ -9,12 +11,11 @@ $this->title = 'Login';
 
 <h1>Login</h1>
 
-<?php use Akrbdk\PhpMvcCore\Form\Form;
-use App\Models\User;
+<?php $form = Form::begin('', 'post'); ?>
+<?= $form->field($model, 'email') ?>
+<?= $form->field($model, 'password')->passwordField() ?>
 
-$form = Form::begin('', 'post') ?>
-<?php echo $form->field($model, 'email') ?>
-<?php echo $form->field($model, 'password')->passwordField() ?>
 <button type="submit" class="btn btn-primary">Submit</button>
+<a href="/register" class="btn btn-link">Create an account</a>
 
-<?php echo Form::end() ?>
+<?= Form::end() ?>

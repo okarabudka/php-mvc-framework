@@ -1,39 +1,41 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Controllers;
 
-use Akrbdk\PhpMvcCore\Application;
-use Akrbdk\PhpMvcCore\Controller;
-use Akrbdk\PhpMvcCore\Request;
 use App\Models\ContactForm;
+use Okarabudka\PhpMvcCore\Application;
+use Okarabudka\PhpMvcCore\Controller;
+use Okarabudka\PhpMvcCore\Request;
+use Okarabudka\PhpMvcCore\Response;
 
 class SiteController extends Controller
 {
-    public function home()
+    public function home(): string
     {
-        $params = [
-            'name' => 'Vasya'
-        ];
-
-        return $this->render('home', $params);
+        return $this->render('home', [
+            'name' => Application::$app->user?->getDisplayName() ?? 'guest',
+        ]);
     }
 
-    public function contacts(Request $request)
+    public function contacts(Request $request, Response $response): string
     {
-        $contactsForm = new ContactForm();
+        $contactForm = new ContactForm();
 
         if ($request->isPost()) {
-            $contactsForm->loadData($request->getBody());
+            $contactForm->loadData($request->getBody());
 
-            if ($contactsForm->validate() && $contactsForm->send()) {
+            if ($contactForm->validate() && $contactForm->send()) {
                 Application::$app->session->setFlash('success', 'Thank you for contacting us.');
-                $request->redirect('/contacts');
-                return;
+                $response->redirect('/contacts');
+
+                return '';
             }
         }
 
         return $this->render('contacts', [
-            'model' => $contactsForm
+            'model' => $contactForm,
         ]);
     }
 }

@@ -1,19 +1,9 @@
 <?php
 
-use Akrbdk\PhpMvcCore\Application;
+declare(strict_types=1);
 
-require_once realpath(__DIR__ . '/vendor/autoload.php');
-$dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
-$dotenv->load();
+use Okarabudka\PhpMvcCore\Application;
 
-$config = [
-    'userClass' => App\Models\User::class,
-    'db' => [
-        'dsn' => $_ENV['DB_DSN'],
-        'user' => $_ENV['DB_USER'],
-        'password' => $_ENV['DB_PASSWORD'],
-    ]
-];
-
-$app = new Application(__DIR__, $config);
+/** @var Application $app */
+$app = require __DIR__ . '/bootstrap.php';
 $app->db->applyMigrations();

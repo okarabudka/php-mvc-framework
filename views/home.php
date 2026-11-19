@@ -1,12 +1,12 @@
 <?php
 
-/** @var $name \Akrbdk\PhpMvcCore\View */
-/** @var $this \Akrbdk\PhpMvcCore\View */
+/** @var string $name */
+/** @var Okarabudka\PhpMvcCore\View $this */
 
-$this->title = 'Home page';
+$this->title = 'Home';
 
 ?>
 
-<h1>Home page</h1>
+<h1>Home</h1>
 
-<h2>Welcome <?= $name ?></h2>
+<p class="lead">Welcome, <?= htmlspecialchars($name) ?>.</p>

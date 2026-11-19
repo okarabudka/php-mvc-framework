@@ -1,29 +1,32 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Migrations;
 
-use Akrbdk\PhpMvcCore\Application;
+use Okarabudka\PhpMvcCore\Application;
+use Okarabudka\PhpMvcCore\Db\Migration;
 
-class m0001_initial
+class m0001_initial implements Migration
 {
-    public function up()
+    public function up(): void
     {
         $db = Application::$app->db;
-        $SQL = "CREATE TABLE users(
+        $SQL = 'CREATE TABLE users(
             id INT AUTO_INCREMENT PRIMARY KEY,
             email VARCHAR(255) NOT NULL,
             firstname VARCHAR(255) NOT NULL,
             lastname VARCHAR(255) NOT NULL,
             status TINYINT NOT NULL,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        ) ENGINE=INNODB;";
+        ) ENGINE=INNODB;';
         $db->pdo->exec($SQL);
     }
 
-    public function down()
+    public function down(): void
     {
         $db = Application::$app->db;
-        $SQL = "DROP TABLE users;";
+        $SQL = 'DROP TABLE users;';
         $db->pdo->exec($SQL);
     }
 }
