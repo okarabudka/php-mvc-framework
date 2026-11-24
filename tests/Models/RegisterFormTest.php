@@ -4,33 +4,34 @@ declare(strict_types=1);
 
 namespace Tests\Models;
 
+use App\Models\RegisterForm;
 use App\Models\User;
 use Tests\TestCase;
 
-final class UserTest extends TestCase
+final class RegisterFormTest extends TestCase
 {
     public function testValidRegistration(): void
     {
-        $user = $this->user();
+        $form = $this->form();
 
-        self::assertTrue($user->validate(), implode(', ', array_merge(...array_values($user->errors))));
+        self::assertTrue($form->validate(), implode(', ', array_merge(...array_values($form->errors))));
     }
 
     public function testRequiredFields(): void
     {
-        $user = new User();
+        $form = new RegisterForm();
 
-        self::assertFalse($user->validate());
-        self::assertSame(['firstname', 'lastname', 'email', 'password', 'confirmPassword'], array_keys($user->errors));
+        self::assertFalse($form->validate());
+        self::assertSame(['firstname', 'lastname', 'email', 'password', 'confirmPassword'], array_keys($form->errors));
     }
 
     public function testPasswordLengthAndConfirmation(): void
     {
-        $short = $this->user(['password' => 'short', 'confirmPassword' => 'short']);
+        $short = $this->form(['password' => 'short', 'confirmPassword' => 'short']);
         self::assertFalse($short->validate());
         self::assertSame('Min length of this field must be 8', $short->getFirstError('password'));
 
-        $mismatch = $this->user(['confirmPassword' => 'something-else']);
+        $mismatch = $this->form(['confirmPassword' => 'something-else']);
         self::assertFalse($mismatch->validate());
         self::assertSame('This field must be the same as Password', $mismatch->getFirstError('confirmPassword'));
     }
@@ -39,15 +40,15 @@ final class UserTest extends TestCase
     {
         $this->createUser('taken@example.com');
 
-        $user = $this->user(['email' => 'taken@example.com']);
+        $form = $this->form(['email' => 'taken@example.com']);
 
-        self::assertFalse($user->validate());
-        self::assertSame('Record with this Email already exists', $user->getFirstError('email'));
+        self::assertFalse($form->validate());
+        self::assertSame('Record with this Email already exists', $form->getFirstError('email'));
     }
 
-    public function testSaveHashesPasswordAndStoresInactiveUser(): void
+    public function testRegisterStoresAnInactiveUserWithTheHashedPassword(): void
     {
-        $user = $this->createUser('ann@example.com', 'secret-password');
+        $user = $this->form()->register();
 
         $stored = new User()->findOne(['email' => 'ann@example.com']);
 
@@ -59,13 +60,25 @@ final class UserTest extends TestCase
         self::assertSame('Ann Lee', $stored->getDisplayName());
     }
 
+    public function testSavingTheUserAgainKeepsTheHash(): void
+    {
+        // The entity used to hash in save(), so every second save() hashed the hash.
+        $user = $this->form()->register();
+        $hash = $user->password;
+
+        $user->email = 'copy@example.com';
+        $user->save();
+
+        self::assertSame($hash, new User()->findOne(['email' => 'copy@example.com'])?->password);
+    }
+
     /**
      * @param array<string, string> $overrides
      */
-    private function user(array $overrides = []): User
+    private function form(array $overrides = []): RegisterForm
     {
-        $user = new User();
-        $user->loadData($overrides + [
+        $form = new RegisterForm();
+        $form->loadData($overrides + [
             'firstname' => 'Ann',
             'lastname' => 'Lee',
             'email' => 'ann@example.com',
@@ -73,6 +86,6 @@ final class UserTest extends TestCase
             'confirmPassword' => 'secret-password',
         ]);
 
-        return $user;
+        return $form;
     }
 }

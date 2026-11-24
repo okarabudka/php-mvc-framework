@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Models\LoginForm;
-use App\Models\User;
+use App\Models\RegisterForm;
 use Okarabudka\PhpMvcCore\Application;
 use Okarabudka\PhpMvcCore\Controller;
 use Okarabudka\PhpMvcCore\Middlewares\AuthMiddleware;
@@ -43,12 +43,13 @@ class AuthController extends Controller
     {
         $this->setLayout('auth');
 
-        $user = new User();
+        $registerForm = new RegisterForm();
 
         if ($request->isPost()) {
-            $user->loadData($request->getBody());
+            $registerForm->loadData($request->getBody());
 
-            if ($user->validate() && $user->save()) {
+            if ($registerForm->validate()) {
+                $registerForm->register();
                 Application::$app->session->setFlash('success', 'Thank you for registering');
                 $response->redirect('/');
 
@@ -57,7 +58,7 @@ class AuthController extends Controller
         }
 
         return $this->render('register', [
-            'model' => $user,
+            'model' => $registerForm,
         ]);
     }
 
