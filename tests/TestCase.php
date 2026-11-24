@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests;
 
+use App\Models\RegisterForm;
 use App\Models\User;
 use Closure;
 use Okarabudka\PhpMvcCore\Application;
@@ -74,16 +75,15 @@ abstract class TestCase extends BaseTestCase
 
     protected function createUser(string $email = 'ann@example.com', string $password = 'secret-password'): User
     {
-        $user = new User();
-        $user->loadData([
+        $form = new RegisterForm();
+        $form->loadData([
             'firstname' => 'Ann',
             'lastname' => 'Lee',
             'email' => $email,
             'password' => $password,
         ]);
-        $user->save();
 
-        return $user;
+        return $form->register();
     }
 
     private function boot(Request $request): Application

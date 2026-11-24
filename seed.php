@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Models\RegisterForm;
 use App\Models\User;
 use Okarabudka\PhpMvcCore\Application;
 
@@ -18,12 +19,12 @@ if (new User()->findOne(['email' => DEMO_EMAIL]) !== null) {
     return;
 }
 
-$user = new User();
-$user->loadData([
+$form = new RegisterForm();
+$form->loadData([
     'firstname' => 'Demo',
     'lastname' => 'User',
     'email' => DEMO_EMAIL,
     'password' => DEMO_PASSWORD,
 ]);
-$user->save();
+$form->register();
 echo 'Created demo user ' . DEMO_EMAIL . ' / ' . DEMO_PASSWORD . PHP_EOL;

@@ -1,6 +1,6 @@
 <?php
 
-/** @var App\Models\User $model */
+/** @var App\Models\RegisterForm $model */
 /** @var Okarabudka\PhpMvcCore\View $this */
 
 use Okarabudka\PhpMvcCore\Form\Form;
