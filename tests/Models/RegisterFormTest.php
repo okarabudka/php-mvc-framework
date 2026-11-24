@@ -36,6 +36,17 @@ final class RegisterFormTest extends TestCase
         self::assertSame('This field must be the same as Password', $mismatch->getFirstError('confirmPassword'));
     }
 
+    public function testLongPassphrasesAreAccepted(): void
+    {
+        $passphrase = 'correct horse battery staple and a long tail';
+        self::assertTrue($this->form(['password' => $passphrase, 'confirmPassword' => $passphrase])->validate());
+
+        $tooLong = str_repeat('x', 65);
+        $form = $this->form(['password' => $tooLong, 'confirmPassword' => $tooLong]);
+        self::assertFalse($form->validate());
+        self::assertSame('Max length of this field must be 64', $form->getFirstError('password'));
+    }
+
     public function testEmailMustBeUnique(): void
     {
         $this->createUser('taken@example.com');
