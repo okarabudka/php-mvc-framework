@@ -62,7 +62,7 @@ final class AuthControllerTest extends TestCase
 
         $html = $this->request('POST', '/login', ['email' => 'ann@example.com', 'password' => 'wrong-password']);
 
-        self::assertStringContainsString('Password is incorrect', $html);
+        self::assertStringContainsString('Email or password is incorrect', $html);
         self::assertTrue(Application::isGuest());
     }
 

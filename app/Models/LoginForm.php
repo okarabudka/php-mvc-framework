@@ -9,6 +9,11 @@ use Okarabudka\PhpMvcCore\Model;
 
 class LoginForm extends Model
 {
+    public const string INVALID_CREDENTIALS = 'Email or password is incorrect';
+
+    /** Verified for unknown emails, so they take as long as a wrong password. */
+    private const string DUMMY_HASH = '$2y$12$1gQOi9kDdmEtltMl.sX4QO9/0VSWsXLDXOfNGSOTYTQzYNFZ3rcnW';
+
     public string $email = '';
     public string $password = '';
 
@@ -23,14 +28,9 @@ class LoginForm extends Model
     public function login(): bool
     {
         $user = new User()->findOne(['email' => $this->email]);
-        if ($user === null) {
-            $this->addError('email', 'User does not exist with this email');
-
-            return false;
-        }
-
-        if (!password_verify($this->password, $user->password)) {
-            $this->addError('password', 'Password is incorrect');
+        // One answer for both cases, so the form does not reveal which emails have an account.
+        if (!password_verify($this->password, $user->password ?? self::DUMMY_HASH) || $user === null) {
+            $this->addError('password', self::INVALID_CREDENTIALS);
 
             return false;
         }
