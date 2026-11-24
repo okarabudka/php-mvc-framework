@@ -39,11 +39,16 @@ jobs:
           curl -fsS http://localhost:8080/ | grep -q 'Welcome, guest'
           curl -fsS http://localhost:8080/login | grep -q '<title>Login</title>'
           curl -fsS http://localhost:8080/register | grep -q 'name="confirmPassword"'
+      - name: A POST without the CSRF token is rejected
+        run: |
+          test "$(curl -s -o /dev/null -w '%{http_code}' \
+            -d 'email=demo@example.com' -d 'password=demo-password' http://localhost:8080/login)" = 403
       - name: Demo user can log in and open the profile
         run: |
-          curl -fsS -c cookies.txt -o /dev/null http://localhost:8080/login
+          token=$(curl -fsS -c cookies.txt http://localhost:8080/login | sed -n 's/.*name="_csrf" value="\([0-9a-f]*\)".*/\1/p')
+          test -n "$token"
           curl -fsS -b cookies.txt -c cookies.txt -o /dev/null \
-            -d 'email=demo@example.com' -d 'password=demo-password' http://localhost:8080/login
+            -d "_csrf=$token" -d 'email=demo@example.com' -d 'password=demo-password' http://localhost:8080/login
           curl -fsS -b cookies.txt http://localhost:8080/profile | grep -q 'demo@example.com'
       - name: Profile is forbidden for guests
         run: test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/profile)" = 403

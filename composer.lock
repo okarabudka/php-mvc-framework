@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d9af59cdac51cbbe097b2772e54d96e9",
+    "content-hash": "acadcd37d66b1c03ffbf50d7b6c32501",
     "packages": [
         {
             "name": "graham-campbell/result-type",
@@ -71,19 +71,20 @@
         },
         {
             "name": "okarabudka/php-mvc-framework-core",
-            "version": "v2.0.0",
+            "version": "v3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/okarabudka/php-mvc-framework-core.git",
-                "reference": "659321be0a383ef057d336251e5df88bd081e516"
+                "reference": "61b8ac548aaad63d996f8295593e5780782ec2ab"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/okarabudka/php-mvc-framework-core/zipball/659321be0a383ef057d336251e5df88bd081e516",
-                "reference": "659321be0a383ef057d336251e5df88bd081e516",
+                "url": "https://api.github.com/repos/okarabudka/php-mvc-framework-core/zipball/61b8ac548aaad63d996f8295593e5780782ec2ab",
+                "reference": "61b8ac548aaad63d996f8295593e5780782ec2ab",
                 "shasum": ""
             },
             "require": {
+                "ext-mbstring": "*",
                 "ext-pdo": "*",
                 "php": "^8.5"
             },
@@ -119,10 +120,10 @@
             ],
             "support": {
                 "issues": "https://github.com/okarabudka/php-mvc-framework-core/issues",
-                "source": "https://github.com/okarabudka/php-mvc-framework-core/tree/v2.0.0"
+                "source": "https://github.com/okarabudka/php-mvc-framework-core/tree/v3.0.0"
             },
-            "time": "2026-11-19T20:27:58+00:00",
-            "published-time": "2026-11-19T20:58:59+00:00"
+            "time": "2026-11-24T17:16:44+00:00",
+            "published-time": "2026-11-24T17:17:23+00:00"
         },
         {
             "name": "phpoption/phpoption",
