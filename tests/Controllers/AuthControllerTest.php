@@ -87,10 +87,21 @@ final class AuthControllerTest extends TestCase
     {
         $this->app->login($this->createUser());
 
-        $this->request('GET', '/logout');
+        $this->request('POST', '/logout');
 
         self::assertTrue(Application::isGuest());
         self::assertSame('/', $this->app->response->getHeader('Location'));
+    }
+
+    public function testLogoutIsNotReachableByGet(): void
+    {
+        // A link or an <img src="/logout"> on any page must not log the user out.
+        $this->app->login($this->createUser());
+
+        $this->runApplication('GET', '/logout');
+
+        self::assertSame(404, $this->app->response->getStatusCode());
+        self::assertFalse(Application::isGuest());
     }
 
     public function testUnknownPageRendersNotFound(): void

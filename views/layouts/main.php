@@ -4,6 +4,7 @@
 /** @var string $content */
 
 use Okarabudka\PhpMvcCore\Application;
+use Okarabudka\PhpMvcCore\Form\Form;
 
 ?>
 
@@ -43,10 +44,13 @@ use Okarabudka\PhpMvcCore\Application;
                         <a class="nav-link" href="/profile">Profile</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/logout">
-                            Welcome <?= htmlspecialchars((string) Application::$app->user?->getDisplayName()) ?>
-                            (logout)
-                        </a>
+                        <form action="/logout" method="post">
+                            <?= Form::csrfField() ?>
+                            <button type="submit" class="btn btn-link nav-link">
+                                Welcome <?= htmlspecialchars((string) Application::$app->user?->getDisplayName()) ?>
+                                (logout)
+                            </button>
+                        </form>
                     </li>
                 <?php endif; ?>
             </ul>

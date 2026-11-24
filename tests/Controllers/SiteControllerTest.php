@@ -24,7 +24,8 @@ final class SiteControllerTest extends TestCase
         $html = $this->request('GET', '/');
 
         self::assertStringContainsString('Welcome, Ann Lee.', $html);
-        self::assertStringContainsString('href="/logout"', $html);
+        self::assertStringContainsString('<form action="/logout" method="post"', $html);
+        self::assertStringNotContainsString('href="/logout"', $html);
     }
 
     public function testContactsRendersEmptyForm(): void
