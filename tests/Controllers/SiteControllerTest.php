@@ -38,6 +38,31 @@ final class SiteControllerTest extends TestCase
         self::assertStringNotContainsString('is-invalid', $html);
     }
 
+    public function testContactFormCarriesTheCsrfToken(): void
+    {
+        $html = $this->request('GET', '/contacts');
+
+        self::assertStringContainsString('name="_csrf" value="' . $this->app->session->csrfToken() . '"', $html);
+    }
+
+    public function testPostWithoutCsrfTokenIsRejected(): void
+    {
+        $html = $this->runApplication('POST', '/contacts', ['subject' => 'Hi', 'email' => 'a@b.cd', 'body' => 'Text']);
+
+        self::assertSame(403, $this->app->response->getStatusCode());
+        self::assertStringContainsString('The form has expired', $html);
+        self::assertNull($this->app->response->getHeader('Location'));
+    }
+
+    public function testPostWithCsrfTokenIsAccepted(): void
+    {
+        $token = $this->app->session->csrfToken();
+
+        $this->runApplication('POST', '/contacts', ['subject' => 'Hi', 'email' => 'a@b.cd', 'body' => 'Text', '_csrf' => $token]);
+
+        self::assertSame('/contacts', $this->app->response->getHeader('Location'));
+    }
+
     public function testInvalidContactShowsErrorsAndKeepsInput(): void
     {
         $html = $this->request('POST', '/contacts', ['subject' => '<b>Hi</b>', 'email' => 'nope', 'body' => 'Keep me']);

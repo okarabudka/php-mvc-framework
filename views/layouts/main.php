@@ -1,6 +1,7 @@
 <?php
 
 /** @var $this \Okarabudka\PhpMvcCore\View */
+/** @var string $content */
 
 use Okarabudka\PhpMvcCore\Application;
 
@@ -62,7 +63,7 @@ use Okarabudka\PhpMvcCore\Application;
         </div>
     <?php endif; ?>
 
-    {{content}}
+    <?= $content ?>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"

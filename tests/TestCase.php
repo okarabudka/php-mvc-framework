@@ -58,11 +58,14 @@ abstract class TestCase extends BaseTestCase
     }
 
     /**
-     * Runs one request through Application::run(), including the error page, and returns the output.
+     * Runs one request through Application::run(), including the CSRF check and the error page, and returns the
+     * output.
+     *
+     * @param array<string, string> $post
      */
-    protected function runApplication(string $method, string $uri): string
+    protected function runApplication(string $method, string $uri, array $post = []): string
     {
-        $this->app = $this->boot(new Request(['REQUEST_METHOD' => $method, 'REQUEST_URI' => $uri], [], []));
+        $this->app = $this->boot(new Request(['REQUEST_METHOD' => $method, 'REQUEST_URI' => $uri], [], $post));
         ob_start();
         $this->app->run();
 
