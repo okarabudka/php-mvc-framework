@@ -15,6 +15,6 @@ return static function (Router $router): void {
     $router->post('/login', [AuthController::class, 'login']);
     $router->get('/register', [AuthController::class, 'register']);
     $router->post('/register', [AuthController::class, 'register']);
-    $router->get('/logout', [AuthController::class, 'logout']);
+    $router->post('/logout', [AuthController::class, 'logout']);
     $router->get('/profile', [AuthController::class, 'profile']);
 };
