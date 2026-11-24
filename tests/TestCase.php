@@ -21,7 +21,7 @@ abstract class TestCase extends BaseTestCase
 {
     private const string USERS_TABLE = 'CREATE TABLE users (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
-        email VARCHAR(255) NOT NULL,
+        email VARCHAR(255) NOT NULL UNIQUE,
         firstname VARCHAR(255) NOT NULL,
         lastname VARCHAR(255) NOT NULL,
         status TINYINT NOT NULL,
