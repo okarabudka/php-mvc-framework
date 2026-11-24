@@ -34,16 +34,17 @@ final class LoginFormTest extends TestCase
         $form = $this->form('ann@example.com', 'wrong-password');
 
         self::assertFalse($form->login());
-        self::assertSame('Password is incorrect', $form->getFirstError('password'));
+        self::assertSame(LoginForm::INVALID_CREDENTIALS, $form->getFirstError('password'));
         self::assertTrue(Application::isGuest());
     }
 
-    public function testUnknownEmail(): void
+    public function testUnknownEmailGetsTheSameAnswerAsAWrongPassword(): void
     {
+        // Otherwise the form tells anyone which addresses have an account.
         $form = $this->form('nobody@example.com', 'secret-password');
 
         self::assertFalse($form->login());
-        self::assertSame('User does not exist with this email', $form->getFirstError('email'));
+        self::assertSame(['password' => [LoginForm::INVALID_CREDENTIALS]], $form->errors);
     }
 
     private function form(string $email, string $password): LoginForm
